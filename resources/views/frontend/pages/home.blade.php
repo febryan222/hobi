@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('title', 'HOBI - Himpunan Orkes Barisan Indonesia')
-@section('description', 'Organisasi Nasional Bidang Orkes Barisan (Marching Band) Indonesia')
+@section('description', 'Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band) Indonesia')
 
 @section('content')
     <!-- Hero Section -->
@@ -13,7 +13,7 @@
                         HIMPUNAN ORKES BARISAN INDONESIA
                     </h1>
                     <p class="hero-subtitle fade-in-up" style="animation-delay: 0.2s">
-                        Organisasi Nasional Bidang Orkes Barisan (Marching Band) yang berfokus pada pengembangan ekosistem orkes barisan di Indonesia melalui pendekatan terstruktur, inklusif, dan berkelanjutan.
+                        Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band) di Indonesia melalui pendekatan terstruktur, inklusif, dan berkelanjutan.
                     </p>
                     <div class="mt-4 fade-in-up" style="animation-delay: 0.4s">
                         <a href="#tentang-kami" class="btn btn-hobi me-3">

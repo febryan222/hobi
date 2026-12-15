@@ -39,7 +39,7 @@ class HomeController extends Controller
     {
         $heroData = [
             'title' => 'HIMPUNAN ORKES BARISAN INDONESIA (HOBI)',
-            'subtitle' => 'Organisasi Nasional Bidang Orkes Barisan (Marching Band)',
+            'subtitle' => 'Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band)',
             'description' => 'HOBI hadir sebagai ruang kolaborasi nasional untuk mendorong pertumbuhan orkes barisan (marching band) Indonesia secara sehat, terstruktur, dan berkelanjutan.'
         ];
 

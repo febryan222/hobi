@@ -24,7 +24,7 @@ class AboutController extends Controller
                 'title' => 'Tentang HOBI',
                 'content' => $this->getDefaultAboutContent(),
                 'meta_title' => 'Tentang HOBI - Himpunan Orkes Barisan Indonesia',
-                'meta_description' => 'HOBI adalah organisasi nasional bidang orkes barisan (marching band) di Indonesia',
+                'meta_description' => 'HOBI adalah organisasi nasional yang berfokus pada pengembangan ekosistem orkes barisan (marching band) di Indonesia',
             ];
         }
         

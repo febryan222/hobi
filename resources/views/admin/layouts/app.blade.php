@@ -164,14 +164,6 @@
                 </li>
                 
                 <li class="nav-item">
-                    <a href="{{ route('pages.index') }}" 
-                       class="nav-link @if(request()->routeIs('pages.*')) active @endif">
-                        <i class="fas fa-file-alt"></i>
-                        Halaman
-                    </a>
-                </li>
-                
-                <li class="nav-item">
                     <a href="{{ route('events.index') }}" 
                        class="nav-link @if(request()->routeIs('events.*')) active @endif">
                         <i class="fas fa-calendar-alt"></i>
@@ -186,29 +178,10 @@
                         Galeri
                     </a>
                 </li>
-                
-                <li class="nav-item">
-                    <a href="{{ route('partnerships.index') }}" 
-                       class="nav-link @if(request()->routeIs('partnerships.*')) active @endif">
-                        <i class="fas fa-handshake"></i>
-                        Kemitraan
-                    </a>
-                </li>
-                
-                <hr class="bg-white-50 my-3">
-                
-                <li class="nav-item">
-                    <a href="{{ route('logout') }}" 
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-                       class="nav-link text-danger">
-                        <i class="fas fa-sign-out-alt"></i>
-                        Logout
-                    </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                        @csrf
-                    </form>
-                </li>
             </ul>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                @csrf
+            </form>
         </div>
     </div>
     
@@ -234,13 +207,13 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item" href="#">
+                            <a class="dropdown-item" href="{{ route('admin.profile') }}">
                                 <i class="fas fa-user me-2"></i>Profil
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item" href="#">
-                                <i class="fas fa-cog me-2"></i>Pengaturan
+                            <a class="dropdown-item" href="{{ route('admin.settings') }}">
+                                <i class="fas fa-key me-2"></i>Reset Password
                             </a>
                         </li>
                         <li><hr class="dropdown-divider"></li>

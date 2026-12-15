@@ -30,7 +30,7 @@ class GalleryController extends Controller
      */
     public function category(Request $request, $category)
     {
-        $validCategories = ['foto', 'video', 'kompetisi', 'workshop'];
+        $validCategories = ['official_event', 'partner_event', 'education', 'other'];
         
         if (!in_array($category, $validCategories)) {
             abort(404);
@@ -92,6 +92,7 @@ class GalleryController extends Controller
     public function show($slug)
     {
         $gallery = Gallery::active()
+            ->with('images')
             ->where('slug', $slug)
             ->firstOrFail();
 

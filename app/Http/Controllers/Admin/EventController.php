@@ -32,9 +32,10 @@ class EventController extends Controller
             'location' => 'nullable|string|max:255',
             'organizer' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'is_featured' => 'boolean',
-            'is_active' => 'boolean',
         ]);
+
+        $validated['is_featured'] = $request->boolean('is_featured');
+        $validated['is_active'] = $request->boolean('is_active');
         
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -70,9 +71,10 @@ class EventController extends Controller
             'location' => 'nullable|string|max:255',
             'organizer' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'is_featured' => 'boolean',
-            'is_active' => 'boolean',
         ]);
+
+        $validated['is_featured'] = $request->boolean('is_featured');
+        $validated['is_active'] = $request->boolean('is_active');
         
         // Handle image upload
         if ($request->hasFile('image')) {
@@ -93,13 +95,8 @@ class EventController extends Controller
 
     public function destroy(Event $event)
     {
-        // Delete image if exists
-        if ($event->image && Storage::disk('public')->exists($event->image)) {
-            Storage::disk('public')->delete($event->image);
-        }
-        
         $event->delete();
-        
+
         return redirect()->route('events.index')
             ->with('success', 'Event berhasil dihapus.');
     }

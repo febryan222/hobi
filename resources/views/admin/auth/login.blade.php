@@ -93,6 +93,47 @@
             color: var(--hobi-gold);
             margin-bottom: 15px;
         }
+
+        .robot-box {
+            background: #f9fafb;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .robot-box:hover {
+            border-color: #9ca3af;
+        }
+
+        .robot-box.verified {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .robot-check-btn {
+            width: 26px;
+            height: 26px;
+            border: 2px solid #9ca3af;
+            border-radius: 4px;
+            background: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            transition: all 0.2s;
+        }
+
+        .robot-box.verified .robot-check-btn {
+            border-color: #16a34a;
+            background: #16a34a;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -169,9 +210,33 @@
                         @enderror
                     </div>
                     
-                    <div class="mb-4 form-check">
+                    <div class="mb-3 form-check">
                         <input type="checkbox" class="form-check-input" id="remember" name="remember">
                         <label class="form-check-label" for="remember">Ingat saya</label>
+                    </div>
+
+                    <div class="mb-4">
+                        <input type="hidden" name="captcha_token" value="{{ $captchaToken ?? session('login_captcha_token') }}">
+                        <input type="checkbox" class="d-none" id="not_robot" name="not_robot" value="1">
+                        <div class="robot-box @error('not_robot') border-danger @enderror" id="robotBox" role="checkbox" aria-checked="false" tabindex="0">
+                            <div class="d-flex align-items-center">
+                                <span class="robot-check-btn" id="robotCheckBtn">
+                                    <i class="fas fa-check d-none" id="robotCheckIcon"></i>
+                                    <span class="spinner-border spinner-border-sm text-primary d-none" id="robotSpinner" role="status"></span>
+                                </span>
+                                <span class="fw-medium text-dark" id="robotLabel">I'm not a robot</span>
+                            </div>
+                            <div class="text-end lh-1">
+                                <i class="fas fa-shield-alt text-primary fs-5"></i>
+                                <div class="text-muted" style="font-size: 10px;">reCAPTCHA</div>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback d-block d-none" id="robotClientError">
+                            Silakan centang verifikasi "I'm not a robot" terlebih dahulu.
+                        </div>
+                        @error('not_robot')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
                     </div>
                     
                     <button type="submit" class="btn btn-login mb-3">
@@ -205,6 +270,47 @@
         
         // Auto-focus email field
         document.getElementById('email').focus();
+
+        // "I'm not a robot" checkbox interaction
+        const robotBox = document.getElementById('robotBox');
+        const notRobotInput = document.getElementById('not_robot');
+        const robotCheckIcon = document.getElementById('robotCheckIcon');
+        const robotSpinner = document.getElementById('robotSpinner');
+        const robotClientError = document.getElementById('robotClientError');
+        const loginForm = robotBox.closest('form');
+
+        function verifyRobotBox() {
+            if (notRobotInput.checked || !robotSpinner.classList.contains('d-none')) {
+                return;
+            }
+            robotClientError.classList.add('d-none');
+            robotBox.classList.remove('border-danger');
+            robotSpinner.classList.remove('d-none');
+
+            setTimeout(function () {
+                robotSpinner.classList.add('d-none');
+                robotCheckIcon.classList.remove('d-none');
+                robotBox.classList.add('verified');
+                robotBox.setAttribute('aria-checked', 'true');
+                notRobotInput.checked = true;
+            }, 350);
+        }
+
+        robotBox.addEventListener('click', verifyRobotBox);
+        robotBox.addEventListener('keydown', function (e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                verifyRobotBox();
+            }
+        });
+
+        loginForm.addEventListener('submit', function (e) {
+            if (!notRobotInput.checked) {
+                e.preventDefault();
+                robotBox.classList.add('border-danger');
+                robotClientError.classList.remove('d-none');
+            }
+        });
     </script>
 </body>
 </html>

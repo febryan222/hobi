@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('title', 'HOBI - Himpunan Orkes Barisan Indonesia')
-@section('description', 'Organisasi Nasional Bidang Orkes Barisan (Marching Band)')
+@section('description', 'Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band)')
 
 @push('styles')
 <style>
@@ -406,6 +406,76 @@
             </div>
         </div>
     </section>
+
+    <!-- POPUP SLIDESHOW HOBI -->
+    <div class="modal fade" id="popupHobi" tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered"
+             style="max-width: 550px;">
+
+            <div class="modal-content bg-transparent border-0">
+
+                <div class="text-end mb-2">
+                    <button type="button"
+                            class="btn-close btn-close-white bg-white p-2"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body p-0">
+
+                    <div id="slideHobi" class="carousel slide"
+                         data-bs-ride="carousel"
+                         data-bs-interval="5000">
+
+                        <div class="carousel-inner rounded shadow">
+
+                            <!-- POSTER INDONESIA -->
+                            <div class="carousel-item active">
+                                <a href="{{ url('/event-lomba') }}"
+                                   title="Lihat Detail Event HOBI">
+                                    <img src="{{ asset('image/popup-hobi-id.jpeg') }}"
+                                         class="d-block w-100"
+                                         alt="Poster HOBI Indonesia"
+                                         style="cursor:pointer;">
+                                </a>
+                            </div>
+
+                           <!-- POSTER ENGLISH -->
+                            <div class="carousel-item">
+                                <a href="{{ url('/event-lomba') }}"
+                                   title="View HOBI Event Details">
+                                    <img src="{{ asset('image/popup-hobi-en.jpeg') }}"
+                                         class="d-block w-100"
+                                         alt="HOBI English Poster"
+                                         style="cursor:pointer;">
+                                </a>
+                            </div>
+
+                        <!-- Tombol sebelumnya -->
+                        <button class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#slideHobi"
+                                data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <!-- Tombol berikutnya -->
+                        <button class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#slideHobi"
+                                data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @push('scripts')
@@ -458,6 +528,22 @@
         }
     });
 </script>
+
+<!-- JAVASCRIPT POPUP HOBI -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const popupElement = document.getElementById('popupHobi');
+
+    if (!popupElement || !window.bootstrap) return;
+
+    const popup = new bootstrap.Modal(popupElement);
+
+    popup.show();
+
+});
+</script>
+
 
 <!-- Include Animate.css for animations -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">

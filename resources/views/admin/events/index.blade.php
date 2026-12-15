@@ -48,13 +48,16 @@
                             </td>
                             <td>{{ $event->start_date ? $event->start_date->format('d M Y') : '-' }}</td>
                             <td>
-                                <a href="{{ route('events.edit', $event->id) }}" class="btn btn-sm btn-warning">
+                                <a href="{{ route('events.show', $event->id) }}" class="btn btn-sm btn-info text-white" title="Detail">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ route('events.edit', $event->id) }}" class="btn btn-sm btn-warning" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('events.destroy', $event->id) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus event?')">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus event?')" title="Hapus">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

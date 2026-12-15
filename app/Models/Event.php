@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
 class Event extends Model
 {
@@ -32,4 +33,13 @@ class Event extends Model
         'is_featured' => 'boolean',
         'is_active' => 'boolean'
     ];
+
+    protected static function booted(): void
+    {
+        static::forceDeleted(function (Event $event) {
+            if ($event->image && Storage::disk('public')->exists($event->image)) {
+                Storage::disk('public')->delete($event->image);
+            }
+        });
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
 class Gallery extends Model
 {
@@ -15,6 +16,9 @@ class Gallery extends Model
         'title',
         'slug',
         'description',
+        'location',
+        'event_date',
+        'author',
         'category',
         'image_path',
         'thumbnail_path',
@@ -25,7 +29,8 @@ class Gallery extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'order' => 'integer'
+        'order' => 'integer',
+        'event_date' => 'date'
     ];
 
     protected $dates = [
@@ -33,6 +38,25 @@ class Gallery extends Model
         'updated_at',
         'deleted_at'
     ];
+
+    public function images()
+    {
+        return $this->hasMany(GalleryImage::class)->orderBy('order')->orderBy('id');
+    }
+
+    protected static function booted(): void
+    {
+        static::forceDeleted(function (Gallery $gallery) {
+            foreach ($gallery->images as $img) {
+                if ($img->image_path && Storage::disk('public')->exists($img->image_path)) {
+                    Storage::disk('public')->delete($img->image_path);
+                }
+            }
+            if ($gallery->image_path && Storage::disk('public')->exists($gallery->image_path)) {
+                Storage::disk('public')->delete($gallery->image_path);
+            }
+        });
+    }
 
     /**
      * Scope untuk galeri aktif
@@ -64,10 +88,16 @@ class Gallery extends Model
      */
     public function scopeSearch($query, $searchTerm)
     {
-        return $query->whereRaw(
-            "MATCH(title, description, alt_text) AGAINST(? IN BOOLEAN MODE)",
-            [$searchTerm]
-        );
+        $term = trim((string) $searchTerm);
+        if ($term === '') {
+            return $query;
+        }
+
+        return $query->where(function ($q) use ($term) {
+            $q->where('title', 'like', "%{$term}%")
+              ->orWhere('description', 'like', "%{$term}%")
+              ->orWhere('alt_text', 'like', "%{$term}%");
+        });
     }
 
     /**
@@ -76,7 +106,10 @@ class Gallery extends Model
     public function getImageUrlAttribute()
     {
         if ($this->image_path) {
-            return asset('storage/galleries/' . $this->image_path);
+            $path = str_starts_with($this->image_path, 'galleries/')
+                ? $this->image_path
+                : 'galleries/' . $this->image_path;
+            return asset('storage/' . $path);
         }
         return asset('images/default-gallery.jpg');
     }

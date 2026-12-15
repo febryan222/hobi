@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('title', 'Tentang HOBI - Himpunan Orkes Barisan Indonesia')
-@section('description', 'Tentang HOBI, organisasi nasional bidang orkes barisan (marching band) di Indonesia')
+@section('description', 'Tentang HOBI, organisasi nasional yang berfokus pada pengembangan ekosistem orkes barisan (marching band) di Indonesia')
 
 @section('content')
     <!-- Hero Section -->

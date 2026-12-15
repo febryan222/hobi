@@ -113,21 +113,21 @@
                            class="btn {{ $currentRoute == 'gallery.index' && !$currentCategory ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
                             <i class="fas fa-th me-2"></i>Semua Galeri
                         </a>
-                        <a href="{{ route('gallery.category', ['category' => 'foto']) }}" 
-                           class="btn {{ $currentCategory == 'foto' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
-                            <i class="fas fa-camera me-2"></i>Event Resmi Hobi
+                        <a href="{{ route('gallery.category', ['category' => 'official_event']) }}" 
+                           class="btn {{ $currentCategory == 'official_event' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
+                            <i class="fas fa-camera me-2"></i>Event Resmi HOBI
                         </a>
-                        <a href="{{ route('gallery.category', ['category' => 'video']) }}" 
-                           class="btn {{ $currentCategory == 'video' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
-                            <i class="fas fa-camera me-2"></i>Event Mitra Hobi
+                        <a href="{{ route('gallery.category', ['category' => 'partner_event']) }}" 
+                           class="btn {{ $currentCategory == 'partner_event' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
+                            <i class="fas fa-camera me-2"></i>Event Mitra HOBI
                         </a>
-                        <a href="{{ route('gallery.category', ['category' => 'kompetisi']) }}" 
-                           class="btn {{ $currentCategory == 'kompetisi' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
-                            <i class="fas fa-trophy me-2"></i>Edukasi & Pengembangan
+                        <a href="{{ route('gallery.category', ['category' => 'education']) }}" 
+                           class="btn {{ $currentCategory == 'education' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
+                            <i class="fas fa-trophy me-2"></i>Edukasi &amp; Pengembangan
                         </a>
-                        <a href="{{ route('gallery.category', ['category' => 'workshop']) }}" 
-                           class="btn {{ $currentCategory == 'workshop' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
-                            <i class="fas fa-graduation-cap me-2"></i>Lain"
+                        <a href="{{ route('gallery.category', ['category' => 'other']) }}" 
+                           class="btn {{ $currentCategory == 'other' ? 'btn-primary' : 'btn-outline-primary' }} px-4 py-2 rounded-pill">
+                            <i class="fas fa-graduation-cap me-2"></i>Lainnya
                         </a>
                     </div>
                 </div>
@@ -168,7 +168,7 @@
                                     <h5 class="mb-1 text-white">{{ Str::limit($gallery->title, 40) }}</h5>
                                     @if($gallery->description)
                                     <small class="text-white-75 d-block mt-1">
-                                        {{ Str::limit($gallery->description, 60) }}
+                                        {{ Str::limit(strip_tags($gallery->description), 60) }}
                                     </small>
                                     @endif
                                 </div>
@@ -177,7 +177,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span class="text-muted small">
                                         <i class="far fa-calendar me-1"></i> 
-                                        {{ $gallery->created_at->format('d M Y') }}
+                                        {{ ($gallery->event_date ?? $gallery->created_at)->format('d M Y') }}
                                     </span>
                                     <span class="text-primary">
                                         <i class="fas fa-external-link-alt"></i>

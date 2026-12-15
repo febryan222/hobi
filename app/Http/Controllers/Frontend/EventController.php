@@ -10,11 +10,10 @@ class EventController extends Controller
 {
     public function index()
     {
-        // Mengambil data event dari database dengan status aktif (is_active = 1) dan tanggal mendatang
         $events = Event::where('is_active', 1)
-                      ->where('start_date', '>=', now())
-                      ->orderBy('start_date', 'asc')
-                      ->paginate(6); // 6 event per halaman
+                      ->orderByDesc('is_featured')
+                      ->orderByDesc('start_date')
+                      ->paginate(6);
                       
         return view('frontend.events.index', compact('events'));
     }
@@ -28,6 +27,6 @@ class EventController extends Controller
         // Increment view count
         $event->increment('view_count');
                      
-        return view('frontend.events.detail', compact('event'));
+        return view('frontend.events.show', compact('event'));
     }
 }

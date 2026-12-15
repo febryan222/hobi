@@ -20,7 +20,7 @@
                     </div>
                 </div>
                 <p class="text-light mb-4">
-                    Organisasi Nasional Bidang Orkes Barisan (Marching Band) yang berfokus pada pengembangan ekosistem orkes barisan di Indonesia.
+                    Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band) di Indonesia.
                 </p>
                 <div class="social-icons">
                     <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -39,6 +39,7 @@
                     <li><a href="{{ url('/struktur-organisasi') }}">Struktur Organisasi</a></li>
                     <li><a href="{{ url('/bidang-program') }}">Bidang & Program</a></li>
                     <li><a href="{{ url('/event-lomba') }}">Event</a></li>
+                    <li><a href="{{ route('login') }}">Login</a></li>
                 </ul>
             </div>
             

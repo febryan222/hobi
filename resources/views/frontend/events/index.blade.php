@@ -18,6 +18,10 @@
         </div>
     </section>
 
+     <!-- Upcoming Events - Data dari Database -->
+ 
+@include('frontend.events.upcoming', ['events' => $events])
+
     <!-- Introduction Section -->
     <section class="section-padding" style="padding: 80px 0 40px;">
         <div class="container">
@@ -250,152 +254,6 @@
         </div>
     </section>
 
-    <!-- Upcoming Events - Data dari Database -->
-    <section class="section-padding" style="padding: 80px 0; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
-        <div class="container">
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8 text-center">
-                    <h2 class="mb-3" style="color: #1E40AF;">Event Mendatang</h2>
-                    <p class="text-muted">Jadwal kegiatan kompetisi orkes barisan dalam waktu dekat</p>
-                </div>
-            </div>
-            
-            @if($events->count() > 0)
-            <div class="row g-4">
-                @foreach($events as $event)
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm h-100">
-                        <div class="card-body p-4">
-                            <!-- Event Image dengan fallback -->
-                            <div class="event-image mb-3 position-relative" style="height: 200px; overflow: hidden; border-radius: 8px; background-color: #f8f9fa;">
-                                @if($event->image && file_exists(public_path('storage/' . $event->image)))
-                                    <img src="{{ asset('storage/' . $event->image) }}" 
-                                         alt="{{ $event->title }}" 
-                                         class="img-fluid w-100 h-100"
-                                         style="object-fit: cover;"
-                                         onerror="this.onerror=null; this.src='{{ asset('images/default-event.jpg') }}';">
-                                @else
-                                    <div class="d-flex flex-column align-items-center justify-content-center h-100 text-center p-3">
-                                        <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
-                                        <p class="text-muted mb-0 small">Gambar tidak tersedia</p>
-                                    </div>
-                                @endif
-                            </div>
-                            
-                            <!-- Date Badge -->
-                            <div class="date-badge mb-3">
-                                <div class="text-center {{ $event->type == 'national' ? 'bg-primary' : ($event->type == 'festival' ? 'bg-success' : 'bg-warning') }} text-white rounded p-2">
-                                    <div class="fs-4 fw-bold">
-                                        @if($event->start_date)
-                                            {{ strtoupper(substr(date('F', strtotime($event->start_date)), 0, 3)) }}
-                                        @else
-                                            TBA
-                                        @endif
-                                    </div>
-                                    <div class="fs-6">
-                                        @if($event->start_date)
-                                            {{ date('Y', strtotime($event->start_date)) }}
-                                        @else
-                                            -
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Event Title -->
-                            <h5 class="mb-3" style="min-height: 3rem;">{{ $event->title }}</h5>
-                            
-                            <!-- Event Details -->
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-map-marker-alt text-muted me-2"></i>
-                                <small class="text-muted">
-                                    @if($event->location)
-                                        {{ $event->location }}
-                                    @else
-                                        Lokasi belum ditentukan
-                                    @endif
-                                </small>
-                            </div>
-                            
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-calendar-alt text-muted me-2"></i>
-                                <small class="text-muted">
-                                    @if($event->start_date)
-                                        {{ date('d M Y', strtotime($event->start_date)) }}
-                                        @if($event->end_date)
-                                            - {{ date('d M Y', strtotime($event->end_date)) }}
-                                        @endif
-                                    @else
-                                        Tanggal belum ditentukan
-                                    @endif
-                                </small>
-                            </div>
-                            
-                            <!-- Event Type Badge -->
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-tag text-muted me-2"></i>
-                                @if($event->type == 'national')
-                                    <span class="badge bg-primary">Event Nasional</span>
-                                @elseif($event->type == 'festival')
-                                    <span class="badge bg-success">Festival Band</span>
-                                @else
-                                    <span class="badge bg-warning">{{ ucfirst($event->type) }}</span>
-                                @endif
-                            </div>
-                            
-                            <!-- Organizer -->
-                            @if($event->organizer)
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-user-circle text-muted me-2"></i>
-                                <small class="text-muted">Penyelenggara: {{ $event->organizer }}</small>
-                            </div>
-                            @endif
-                            
-                            <!-- Short Description -->
-                            @if($event->short_description)
-                            <p class="text-muted small mb-4">{{ $event->short_description }}</p>
-                            @elseif($event->description)
-                            <p class="text-muted small mb-4">{{ Str::limit($event->description, 100) }}</p>
-                            @else
-                            <p class="text-muted small mb-4">Deskripsi event belum tersedia.</p>
-                            @endif
-                            
-                            <!-- Action Button -->
-                            <a href="{{ url('/event/' . $event->id) }}" class="btn btn-outline-primary btn-sm">
-                                <i class="fas fa-info-circle me-1"></i> Detail Event
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-            
-            <!-- Pagination -->
-            @if($events->hasPages())
-            <div class="row mt-5">
-                <div class="col-12">
-                    <nav aria-label="Page navigation">
-                        <ul class="pagination justify-content-center">
-                            {{ $events->links() }}
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-            @endif
-            
-            @else
-            <div class="row">
-                <div class="col-12 text-center">
-                    <div class="alert alert-info">
-                        <i class="fas fa-calendar-times fa-2x mb-3"></i>
-                        <h5>Tidak ada event yang sedang berlangsung</h5>
-                        <p class="mb-0">Silakan cek kembali di waktu mendatang</p>
-                    </div>
-                </div>
-            </div>
-            @endif
-        </div>
-    </section>
 
     <style>
         .bg-light-yellow {

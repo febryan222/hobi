@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Tentang HOBI',
                 'content' => $this->getAboutContent(),
                 'meta_title' => 'Tentang HOBI - Himpunan Orkes Barisan Indonesia',
-                'meta_description' => 'HOBI adalah organisasi nasional bidang orkes barisan (marching band) di Indonesia',
+                'meta_description' => 'HOBI adalah organisasi nasional yang berfokus pada pengembangan ekosistem orkes barisan (marching band) di Indonesia',
                 'order' => 1,
             ],
             [
@@ -168,7 +168,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'key' => 'site_description',
-                'value' => 'Organisasi Nasional Bidang Orkes Barisan (Marching Band)',
+                'value' => 'Organisasi Nasional yang berfokus pada Pengembangan Ekosistem Orkes Barisan (Marching Band)',
                 'type' => 'textarea',
                 'group' => 'general',
                 'label' => 'Deskripsi Situs',

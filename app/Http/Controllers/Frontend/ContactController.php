@@ -41,21 +41,16 @@ class ContactController extends Controller
         ]);
 
         try {
-            \Log::info('Attempting to send email to: febryanadityapermana@gmail.com');
-            \Log::info('Data:', $validated);
-            
-            Mail::to('febryanadityapermana@gmail.com')
+            $recipient = config('mail.from.address', 'orkesbarisanindonesia@gmail.com');
+
+            Mail::to($recipient)
                 ->send(new ContactFormMail($validated));
-            
-            \Log::info('Email sent successfully!');
-            
+
             return back()->with('success', 'Pesan berhasil dikirim!');
-            
         } catch (\Exception $e) {
-            \Log::error('Email failed to send: ' . $e->getMessage());
-            \Log::error('Error trace:', ['exception' => $e]);
-            
-            return back()->with('error', 'Gagal mengirim pesan: ' . $e->getMessage());
+            \Log::error('Email failed to send: ' . $e->getMessage(), ['exception' => $e]);
+
+            return back()->with('error', 'Maaf, pesan gagal dikirim. Silakan coba lagi beberapa saat.');
         }
     }
 

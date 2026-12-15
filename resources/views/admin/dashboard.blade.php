@@ -10,27 +10,7 @@
 <div class="container-fluid">
     <!-- Stats Cards -->
     <div class="row">
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="stat-card pages">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h5 class="mb-0">Halaman</h5>
-                        <h2 class="mb-0">{{ $stats['pages'] }}</h2>
-                        <small>Total Halaman</small>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-file-alt fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="mt-3">
-                    <a href="{{ route('pages.index') }}" class="text-white">
-                        Lihat semua <i class="fas fa-arrow-right ms-1"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-md-6 mb-4">
             <div class="stat-card events">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
@@ -50,7 +30,7 @@
             </div>
         </div>
         
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-md-6 mb-4">
             <div class="stat-card gallery">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
@@ -64,26 +44,6 @@
                 </div>
                 <div class="mt-3">
                     <a href="{{ route('galleries.index') }}" class="text-white">
-                        Lihat semua <i class="fas fa-arrow-right ms-1"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="stat-card partners">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h5 class="mb-0">Kemitraan</h5>
-                        <h2 class="mb-0">{{ $stats['partnerships'] }}</h2>
-                        <small>Total Mitra</small>
-                    </div>
-                    <div class="icon">
-                        <i class="fas fa-handshake fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="mt-3">
-                    <a href="{{ route('partnerships.index') }}" class="text-white">
                         Lihat semua <i class="fas fa-arrow-right ms-1"></i>
                     </a>
                 </div>
@@ -166,17 +126,11 @@
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
-                        <a href="{{ route('pages.create') }}" class="btn btn-hobi mb-2">
-                            <i class="fas fa-file-alt me-2"></i>Tambah Halaman
-                        </a>
                         <a href="{{ route('events.create') }}" class="btn btn-hobi mb-2">
                             <i class="fas fa-calendar-plus me-2"></i>Tambah Event
                         </a>
-                        <a href="{{ route('galleries.create') }}" class="btn btn-hobi mb-2">
+                        <a href="{{ route('galleries.create') }}" class="btn btn-hobi">
                             <i class="fas fa-image me-2"></i>Upload Foto
-                        </a>
-                        <a href="{{ route('partnerships.create') }}" class="btn btn-hobi">
-                            <i class="fas fa-handshake me-2"></i>Tambah Mitra
                         </a>
                     </div>
                     
